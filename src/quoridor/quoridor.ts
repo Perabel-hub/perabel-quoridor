@@ -60,7 +60,8 @@ export const quoridor: TableGame<QuoridorView, object, object, typeof options> =
       }
     } else if (action.type === 'wall') {
       const { x, y, dir } = action as unknown as Wall;
-      if (!v.spots.includes(`${dir}${x}-${y}`)) throw new Error('이곳에는 벽을 놓을 수 없어요.');
+      // The name of a spot would also match text such as "3", which is no coordinate.
+      if (!Number.isInteger(x) || !Number.isInteger(y) || typeof dir !== 'string' || !v.spots.includes(`${dir}${x}-${y}`)) throw new Error('이곳에는 벽을 놓을 수 없어요.');
       const wall: Wall = { x, y, dir, seat };
       v.walls.push(wall);
       v.left[seat]--;

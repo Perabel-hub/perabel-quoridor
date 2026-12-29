@@ -36,3 +36,11 @@ test('nobody can be walled in', () => {
     distance(9, walls, pawns[0]) > 0);
   playOut(table(quoridor, { count: 4, seed: 8 }), choose, t => assert.ok(t.view.distances.every(d => d >= 0)));
 });
+
+test('a wall needs real coordinates', () => {
+  const t = table(quoridor).start();
+  for (const wall of [{ x: '3', y: 3, dir: 'h' }, { x: 3, y: '3', dir: 'h' }, { x: [3], y: 3, dir: 'h' }, { x: 3, y: 3, dir: ['h'] }])
+    assert.throws(() => t.send(0, { type: 'wall', ...wall }));
+  t.send(0, { type: 'wall', x: 3, y: 3, dir: 'h' });
+  assert.deepEqual(t.view.walls, [{ x: 3, y: 3, dir: 'h', seat: 0 }]);
+});
